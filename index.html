@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Ferienhaus-Auswahl · Version v20 · 27.12.2026 -->
+<!-- Ferienhaus-Auswahl · Version v23 · 27.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -54,4 +54,4 @@ async function register(){const st=document.getElementById('authStatus');const u
 async function logout(auto=false){try{if(accessToken)await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{...baseHeaders,Authorization:`Bearer ${accessToken}`}})}catch(e){}localStorage.removeItem('fhSession');localStorage.removeItem('fhLoginAt');if(logoutTimer)clearTimeout(logoutTimer);if(auto)sessionStorage.setItem('fhAutoLogout','1');location.reload()}
 (function restore(){try{if(sessionStorage.getItem('fhAutoLogout')){sessionStorage.removeItem('fhAutoLogout');const st=document.getElementById('authStatus');st.className='save-status ok';st.textContent='Du wurdest nach 1 Stunde automatisch abgemeldet.'}const s=JSON.parse(localStorage.getItem('fhSession')||'null');const loginAt=Number(localStorage.getItem('fhLoginAt')||0);if(s?.access_token&&s?.user&&loginAt&&Date.now()-loginAt<SESSION_MAX_AGE_MS)showSite(s,loginAt);else if(s){localStorage.removeItem('fhSession');localStorage.removeItem('fhLoginAt')}}catch(e){localStorage.removeItem('fhSession');localStorage.removeItem('fhLoginAt')}})();
 
-</script></div><div class="version">Version v20 · 27.12.2026</div></body></html>
+</script></div><div class="version">Version v23 · 27.12.2026</div></body></html>
